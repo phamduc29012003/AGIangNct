@@ -1,128 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/ee272ab614.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
     <div class="app">
-        <div class="container ">
-            <div class="player ">
-            <div class="about-music">
-                <h2 class="music-name">Chúng ta bấy lâu nay là...(Live Session)</h2>
-                <h2 class="music-author">Phạm Quỳnh Anh</h2>
-            </div>
-            <div class="music-container ">
-                <img src="/assets/img/ctabaylaunayla.jpg" alt="">
-                <h3 class="music-lyrics">(Chưa có lời bài hát)</h3>
-                <div class="progress-music">
-                    <input id="progress" class="progress" type="range" step="1" min="0" max="100" value="1">
-                    <audio src="" id="audio"></audio>
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+
+        <div class="main-layout">
+            <!-- Left Column: Player -->
+            <div class="player-section">
+                <div class="player player-card">
+                    <!-- Album Art -->
+                    <div class="album-wrapper">
+                        <div class="album-disc">
+                            <img src="/assets/img/ctabaylaunayla.jpg" alt="Album Art" class="album-img">
+                            <div class="disc-hole"></div>
+                        </div>
+                    </div>
+
+                    <!-- Song Info -->
+                    <div class="about-music song-info">
+                        <h2 class="music-name">Chúng ta bấy lâu nay là...(Live Session)</h2>
+                        <p class="music-author">Phạm Quỳnh Anh</p>
+                        <p class="music-lyrics"></p>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="progress-section">
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span>
+                            <span id="totalTime">0:00</span>
+                        </div>
+                        <div class="progress-music">
+                            <input id="progress" class="progress" type="range" step="1" min="0" max="100" value="0">
+                            <audio src="" id="audio"></audio>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="controls-section">
+                        <button class="control-btn btn-shuffle" title="Ngẫu nhiên">
+                            <i class="fa-solid fa-shuffle"></i>
+                        </button>
+                        <button class="control-btn btn-prev" id="btnPrev" title="Bài trước">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button class="play-btn control-btn" title="Phát / Dừng">
+                            <i class="play-icon fa-solid fa-play"></i>
+                            <i class="pause-icon fa-solid fa-pause"></i>
+                        </button>
+                        <button class="control-btn btn-next" id="btnNext" title="Bài tiếp">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                        <button class="control-btn btn-repeat" title="Lặp lại">
+                            <i class="fa-solid fa-repeat"></i>
+                        </button>
+                    </div>
+
+                    <!-- Volume -->
+                    <div class="volume-section">
+                        <i class="fa-solid fa-volume-low volume-icon"></i>
+                        <input type="range" class="volume-bar" id="volume" min="0" max="100" value="70">
+                        <i class="fa-solid fa-volume-high volume-icon"></i>
+                    </div>
                 </div>
-                <div class="play-btn">
-                    <i class="pause-icon fa-solid fa-pause"></i>
-                    <i class="play-icon fa-solid fa-play"></i>
+
+                <!-- Action Options -->
+                <div class="options">
+                    <div class="select-options hover">
+                        <i class="fa-solid fa-heart-circle-plus"></i>
+                        <p>Thêm vào</p>
+                    </div>
+                    <div class="select-options hover">
+                        <i class="fa-solid fa-download"></i>
+                        <p>Tải nhạc</p>
+                    </div>
+                    <div class="select-options hover">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <p>Chia sẻ</p>
+                    </div>
+                    <div class="select-options hover">
+                        <i class="fa-solid fa-headphones"></i>
+                        <p>Nhạc chờ</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        </div>
-        <div class="options">
-            <div class="select-options hover">
-                <i class="fa-solid fa-heart-circle-plus mr-1"></i>
-                <p class="">Thêm vào</p>
-            </div>
-            <div class="select-options hover">
-                <i class="fa-solid fa-download mr-1"></i>
-                <p class="">Tải nhạc</p>
-            </div>
-            <div class="select-options hover">
-                <i class="fa-solid fa-share-nodes mr-1"></i>
-                <p class="">Chia sẻ</p>
-            </div>
-            <div class="select-options hover">
-                <i class="fa-solid fa-headphones mr-1"></i>
-                <p class="">Nhạc chờ</p>
-            </div>
-        </div>
-        <div class="lyrics">
-            <h2 class="song-name">Lời bài hát: Chúng Ta Bấy Lâu Nay Là… (Live Session)</h2>
-            <span class="singer">Nhạc sĩ: Phạm Việt Hoàng</span>
-            <span class="author">Lời đăng bởi: yinyangmedia</span>
-            <p class="song-lyrics">
-                PQA: Có ai nói nước mắt không hạnh phúc <br>
-                Có ai nói nỗi nhớ chẳng bao dung<br>
-                Có ai nói khi buồn, khép đôi mắt vô hồn<br>
-                Giọt lệ mới tuôn<br>
+            <!-- Right Column: Playlist + Lyrics -->
+            <div class="right-section">
+                <div class="play-list play-list-card">
+                    <h2 class="play-text">PLAYLIST</h2>
+                    <div class="song-list"></div>
+                </div>
 
-                TQ: Có ai biết phía trước không cùng hướng<br>
-                Vẫn cố gắng đau đấy mà chẳng buông<br>
-                Có ai nép bên giường lắng nghe khúc vô thường<br>
-                Tim tràn vấn vương.<br>
+                <div class="lyrics lyrics-card">
+                    <h2 class="song-name">Lời bài hát: Chúng Ta Bấy Lâu Nay Là… (Live Session)</h2>
+                    <span class="singer">Nhạc sĩ: Phạm Việt Hoàng</span>
+                    <span class="author">Lời đăng bởi: yinyangmedia</span>
+                    <p class="song-lyrics">
+                        PQA: Có ai nói nước mắt không hạnh phúc <br>
+                        Có ai nói nỗi nhớ chẳng bao dung<br>
+                        Có ai nói khi buồn, khép đôi mắt vô hồn<br>
+                        Giọt lệ mới tuôn<br><br>
 
-                PQA: Người bảo rằng yêu thì là yêu suốt đời<br>
-                Còn thương chỉ là lời nửa vời<br>
-                Vì có ai muốn dừng ở tháng năm lưng chừng.<br>
+                        TQ: Có ai biết phía trước không cùng hướng<br>
+                        Vẫn cố gắng đau đấy mà chẳng buông<br>
+                        Có ai nép bên giường lắng nghe khúc vô thường<br>
+                        Tim tràn vấn vương.<br><br>
 
-                TQ: Một ngày tôi mơ và một ngày tôi nhớ,<br>
-                Một người tôi vấn vương ngóng chờ.<br>
-                Trái tim đang lạnh bỗng nhiên bớt quạnh hiu<br>
-                Vì anh nào đâu có phải vì ai<br>
+                        PQA: Người bảo rằng yêu thì là yêu suốt đời<br>
+                        Còn thương chỉ là lời nửa vời<br>
+                        Vì có ai muốn dừng ở tháng năm lưng chừng.<br><br>
 
-                PQA: Người là cơn mơ, người là nỗi nhớ,<br>
-                Người là những tháng năm ngóng chờ.<br>
-                Có anh bên cạnh, giấc mơ em hạnh phúc<br>
-                Đến khi mà em biết được chúng ta bấy lâu nay...<br>
-                Là Thương.<br>
+                        TQ: Một ngày tôi mơ và một ngày tôi nhớ,<br>
+                        Một người tôi vấn vương ngóng chờ.<br>
+                        Trái tim đang lạnh bỗng nhiên bớt quạnh hiu<br>
+                        Vì anh nào đâu có phải vì ai<br><br>
 
-                TQ: Có chút nắng đọng lại bên ô cửa sổ<br>
-                Có bóng dáng người nào bên con hẻm nhỏ<br>
-                Số em long đong lận đận mới mang chuyện tình kể với anh.<br>
+                        PQA: Người là cơn mơ, người là nỗi nhớ,<br>
+                        Người là những tháng năm ngóng chờ.<br>
+                        Có anh bên cạnh, giấc mơ em hạnh phúc<br>
+                        Đến khi mà em biết được chúng ta bấy lâu nay...<br>
+                        Là Thương.<br><br>
 
-                TQ: Người bảo rằng yêu thì là yêu suốt đời<br>
-                Còn thương chỉ là lời của gió mây mà<br>
-                Gió mây có bao giờ dừng lại ở một nơi.<br>
+                        TQ: Có chút nắng đọng lại bên ô cửa sổ<br>
+                        Có bóng dáng người nào bên con hẻm nhỏ<br>
+                        Số em long đong lận đận mới mang chuyện tình kể với anh.<br><br>
 
-                PQA: Một ngày tôi mơ, một ngày tôi nhớ,<br>
-                Một người tôi vấn vương ngóng chờ.<br>
-                Trái tim đang lạnh bỗng dưng bớt quạnh hiu<br>
-                Vì anh nào đâu có phải vì ai<br>
+                        TQ: Người bảo rằng yêu thì là yêu suốt đời<br>
+                        Còn thương chỉ là lời của gió mây mà<br>
+                        Gió mây có bao giờ dừng lại ở một nơi.<br><br>
 
-                TQ: Người là cơn mơ và người là nỗi nhớ,<br>
-                Người là những tháng năm ngóng chờ.<br>
-                Có em bên cạnh, giấc mơ anh hạnh phúc<br>
-                Đến khi mà anh biết được chúng ta bấy lâu nay...<br>
-                Là Thương.<br>
+                        PQA: Một ngày tôi mơ, một ngày tôi nhớ,<br>
+                        Một người tôi vấn vương ngóng chờ.<br>
+                        Trái tim đang lạnh bỗng dưng bớt quạnh hiu<br>
+                        Vì anh nào đâu có phải vì ai<br><br>
 
-                TQ: Một ngày tôi mơ, một ngày tôi nhớ,<br>
-                Một người tôi vấn vương ngóng chờ.<br>
-                Trái tim đang lạnh bỗng dưng bớt hiu quạnh<br>
-                Vì ai? Vì ai?<br>
+                        TQ: Người là cơn mơ và người là nỗi nhớ,<br>
+                        Người là những tháng năm ngóng chờ.<br>
+                        Có em bên cạnh, giấc mơ anh hạnh phúc<br>
+                        Đến khi mà anh biết được chúng ta bấy lâu nay...<br>
+                        Là Thương.<br><br>
 
-                PQA: Người là cơn mơ và người là nỗi nhớ,<br>
-                Người là những tháng năm ngóng chờ.<br>
-                Có anh bên cạnh, giấc mơ em hạnh phúc<br>
-                PQA & TQ: Đến khi mà em biết được chúng ta bấy lâu nay...<br>
-                Là Thương.<br>
+                        TQ: Một ngày tôi mơ, một ngày tôi nhớ,<br>
+                        Một người tôi vấn vương ngóng chờ.<br>
+                        Trái tim đang lạnh bỗng dưng bớt hiu quạnh<br>
+                        Vì ai? Vì ai?<br><br>
 
-                TQ: Có em bên cạnh, giấc mơ anh hạnh phúc<br>
-                Đến khi mà anh biết được...<br>
-                PQA TQ: chúng ta bấy lâu nay... Là Thương.<br>
-            </p>
-        </div>
-        <div class="play-list">
-            <h1 class="play-text">PLAY LIST|ALBUM</h1>
-            <div class="song-list">
+                        PQA: Người là cơn mơ và người là nỗi nhớ,<br>
+                        Người là những tháng năm ngóng chờ.<br>
+                        Có anh bên cạnh, giấc mơ em hạnh phúc<br>
+                        PQA &amp; TQ: Đến khi mà em biết được chúng ta bấy lâu nay...<br>
+                        Là Thương.<br><br>
+
+                        TQ: Có em bên cạnh, giấc mơ anh hạnh phúc<br>
+                        Đến khi mà anh biết được...<br>
+                        PQA TQ: chúng ta bấy lâu nay... Là Thương.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
-    <a href="./assets/img/ctalaanhem.jpg"></a>
     <script src="/app.js"></script>
 </body>
 
