@@ -122,3 +122,82 @@ const app = {
   },
 };
 app.start();
+
+// ── Chat App ──
+const chat = {
+  currentUser: 'Bạn',
+  messagesEl: document.getElementById('chatMessages'),
+  inputEl: document.getElementById('chatInput'),
+  sendBtnEl: document.getElementById('chatSendBtn'),
+
+  initialMessages: [
+    { sender: 'Minh', text: 'Ơ bạn đang nghe bài gì vậy?', time: '10:21', type: 'received' },
+    { sender: 'Bạn', text: 'Chúng ta bấy lâu nay là... nghe hay lắm!', time: '10:22', type: 'sent' },
+    { sender: 'Minh', text: 'Phạm Quỳnh Anh hát đúng không? Bài này buồn quá 😢', time: '10:22', type: 'received' },
+    { sender: 'Bạn', text: 'Ừ, mà lyrics rất đẹp. Bạn thử nghe xem.', time: '10:23', type: 'sent' },
+  ],
+
+  formatTime: function () {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    return `${h}:${m}`;
+  },
+
+  createMessageEl: function (msg) {
+    const wrapper = document.createElement('div');
+    wrapper.className = `chat-message ${msg.type}`;
+
+    const sender = document.createElement('span');
+    sender.className = 'chat-sender';
+    sender.textContent = msg.sender;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.textContent = msg.text;
+
+    const ts = document.createElement('span');
+    ts.className = 'chat-timestamp';
+    ts.textContent = msg.time;
+
+    wrapper.appendChild(sender);
+    wrapper.appendChild(bubble);
+    wrapper.appendChild(ts);
+    return wrapper;
+  },
+
+  scrollToBottom: function () {
+    this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+  },
+
+  sendMessage: function () {
+    const text = this.inputEl.value.trim();
+    if (!text) return;
+
+    const msg = { sender: this.currentUser, text, time: this.formatTime(), type: 'sent' };
+    this.messagesEl.appendChild(this.createMessageEl(msg));
+    this.scrollToBottom();
+    this.inputEl.value = '';
+    this.inputEl.focus();
+  },
+
+  start: function () {
+    if (!this.messagesEl) return;
+
+    this.initialMessages.forEach((msg) => {
+      this.messagesEl.appendChild(this.createMessageEl(msg));
+    });
+    this.scrollToBottom();
+
+    this.sendBtnEl.addEventListener('click', () => this.sendMessage());
+
+    this.inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        this.sendMessage();
+      }
+    });
+  },
+};
+
+chat.start();

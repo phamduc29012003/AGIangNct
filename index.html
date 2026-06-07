@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>AGIangNct</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/ee272ab614.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="/styles.css">
 </head>
@@ -119,6 +122,31 @@
         <div class="play-list">
             <h1 class="play-text">PLAY LIST|ALBUM</h1>
             <div class="song-list">
+            </div>
+        </div>
+
+        <div class="chat-app">
+            <h1 class="play-text chat-heading">CHAT</h1>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Tin nhắn">
+                </div>
+                <div class="chat-input-area">
+                    <label for="chatInput" class="sr-only">Nhập tin nhắn</label>
+                    <input
+                        type="text"
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Nhập tin nhắn..."
+                        autocomplete="off"
+                        maxlength="500"
+                    />
+                    <button class="chat-send-btn" id="chatSendBtn" aria-label="Gửi tin nhắn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
